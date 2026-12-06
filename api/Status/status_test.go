@@ -55,7 +55,7 @@ func domainErrMock() *mockDomainController {
 
 func TestReturnStatusUUID_BadRequest(t *testing.T) {
 	h := newTestHandler(&mockDomainController{})
-	r := httptest.NewRequest(http.MethodGet, "/getStatusUUID", bytes.NewBufferString("invalid json"))
+	r := httptest.NewRequest(http.MethodGet, "/statusVM", bytes.NewBufferString("invalid json"))
 	w := httptest.NewRecorder()
 
 	h.ReturnStatusUUID(w, r)
@@ -94,7 +94,7 @@ func TestReturnStatusUUID_GetDomainError(t *testing.T) {
 
 func TestReturnStatusHost_BadRequest(t *testing.T) {
 	h := newTestHandler(&mockDomainController{})
-	r := httptest.NewRequest(http.MethodGet, "/getStatusHost", bytes.NewBufferString("invalid json"))
+	r := httptest.NewRequest(http.MethodGet, "/statusHost", bytes.NewBufferString("invalid json"))
 	w := httptest.NewRecorder()
 
 	h.ReturnStatusHost(w, r)

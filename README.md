@@ -47,11 +47,11 @@ Libvirt (QEMU/KVM)
 | Method | Path                     | Description                        |
 |--------|--------------------------|------------------------------------|
 | POST   | `/createVM`              | Create a new VM from a base image  |
-| POST   | `/BOOTVM`                | Boot an existing VM                |
-| POST   | `/forceShutDownUUID`     | Force shutdown a VM by UUID        |
-| POST   | `/DeleteVM`              | Delete a VM and its artifacts      |
-| GET    | `/getStatusUUID`         | Get status of a specific VM        |
-| GET    | `/getStatusHost`         | Get host system metrics            |
+| POST   | `/bootVM`                | Boot an existing VM                |
+| POST   | `/forceShutDownVM`       | Force shutdown a VM by UUID        |
+| POST   | `/deleteVM`              | Delete a VM and its artifacts      |
+| GET    | `/statusHost`            | Get host system metrics            |
+| GET    | `/statusVM`              | Get status of a specific VM        |
 | GET    | `/getInstAllInfo`        | Get detailed info for all VMs      |
 | GET    | `/getAllUUIDs`            | List all VM UUIDs                  |
 | GET    | `/getAll-uuidstatusList` | List all VMs with their states     |

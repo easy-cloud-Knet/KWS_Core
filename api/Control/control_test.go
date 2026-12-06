@@ -40,7 +40,7 @@ func newTestHandler(dc DomainController) *Handler {
 
 func TestForceShutDownVM_BadRequest(t *testing.T) {
 	h := newTestHandler(&mockDomainController{})
-	r := httptest.NewRequest(http.MethodPost, "/forceShutDownUUID", bytes.NewBufferString("invalid json"))
+	r := httptest.NewRequest(http.MethodPost, "/forceShutDownVM", bytes.NewBufferString("invalid json"))
 	w := httptest.NewRecorder()
 
 	h.ForceShutDownVM(w, r)
@@ -71,7 +71,7 @@ func TestForceShutDownVM_GetDomainError(t *testing.T) {
 
 func TestDeleteVM_BadRequest(t *testing.T) {
 	h := newTestHandler(&mockDomainController{})
-	r := httptest.NewRequest(http.MethodPost, "/DeleteVM", bytes.NewBufferString("invalid json"))
+	r := httptest.NewRequest(http.MethodPost, "/deleteVM", bytes.NewBufferString("invalid json"))
 	w := httptest.NewRecorder()
 
 	h.DeleteVM(w, r)
