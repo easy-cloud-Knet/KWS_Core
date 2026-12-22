@@ -14,9 +14,11 @@ import (
 )
 
 type mockDomainController struct {
-	getDomainFn   func(uuid string) (*domCon.Domain, error)
-	sleepDomainFn func(domain *domCon.Domain, logger *zap.Logger) error
-	removeDomainFn func(domain *domCon.Domain, uuid string, logger *zap.Logger) error
+	getDomainFn     func(uuid string) (*domCon.Domain, error)
+	sleepDomainFn   func(domain *domCon.Domain, logger *zap.Logger) error
+	removeDomainFn  func(domain *domCon.Domain, uuid string, logger *zap.Logger) error
+	domainVCPUFn    func(domain *domCon.Domain, logger *zap.Logger) (int, error)
+	removeWithCPUFn func(domain *domCon.Domain, uuid string, vcpu int)
 }
 
 func (m *mockDomainController) GetDomain(uuid string) (*domCon.Domain, error) {
@@ -27,6 +29,12 @@ func (m *mockDomainController) SleepDomain(domain *domCon.Domain, logger *zap.Lo
 }
 func (m *mockDomainController) RemoveDomain(domain *domCon.Domain, uuid string, logger *zap.Logger) error {
 	return m.removeDomainFn(domain, uuid, logger)
+}
+func (m *mockDomainController) DomainVCPU(domain *domCon.Domain, logger *zap.Logger) (int, error) {
+	return m.domainVCPUFn(domain, logger)
+}
+func (m *mockDomainController) RemoveDomainWithCPU(domain *domCon.Domain, uuid string, vcpu int) {
+	m.removeWithCPUFn(domain, uuid, vcpu)
 }
 
 func newTestHandler(dc DomainController) *Handler {

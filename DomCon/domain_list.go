@@ -81,19 +81,32 @@ func (DC *DomListControl) SleepDomain(domain *Domain, logger *zap.Logger) error 
 	return nil
 }
 
-func (DC *DomListControl) RemoveDomain(domain *Domain, uuid string, logger *zap.Logger) error {
+// DomainVCPU는 도메인에 할당된 vCPU 수를 libvirt에서 읽는다.
+// Undefine 뒤에는 조회할 수 없으므로 삭제 전에 부른다.
+func (DC *DomListControl) DomainVCPU(domain *Domain, logger *zap.Logger) (int, error) {
 	sources := map[instatus.SourceType]int{instatus.CPU: 0}
 	stat, err := DC.DomainListStatus.GetDomStatus(domain.Domain, sources, logger)
 	if err != nil {
-		return err
+		return 0, err
 	}
-	vcpu := stat[instatus.CPU]
+	return stat[instatus.CPU], nil
+}
 
+// RemoveDomainWithCPU는 libvirt를 다시 조회하지 않고 목록에서 빼고 CPU 집계를 되돌린다.
+func (DC *DomListControl) RemoveDomainWithCPU(domain *Domain, uuid string, vcpu int) {
 	DC.domainListMutex.Lock()
 	delete(DC.DomainList, uuid)
 	domain.Domain.Free()
 	DC.domainListMutex.Unlock()
 	DC.DomainListStatus.TakeAllocatedCPU(vcpu)
+}
+
+func (DC *DomListControl) RemoveDomain(domain *Domain, uuid string, logger *zap.Logger) error {
+	vcpu, err := DC.DomainVCPU(domain, logger)
+	if err != nil {
+		return err
+	}
+	DC.RemoveDomainWithCPU(domain, uuid, vcpu)
 	return nil
 }
 

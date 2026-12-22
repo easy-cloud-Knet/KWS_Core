@@ -9,6 +9,8 @@ type DomainController interface {
 	GetDomain(uuid string) (*domCon.Domain, error)
 	SleepDomain(domain *domCon.Domain, logger *zap.Logger) error
 	RemoveDomain(domain *domCon.Domain, uuid string, logger *zap.Logger) error
+	DomainVCPU(domain *domCon.Domain, logger *zap.Logger) (int, error)
+	RemoveDomainWithCPU(domain *domCon.Domain, uuid string, vcpu int)
 }
 
 type Handler struct {
